@@ -166,9 +166,9 @@ export const enDictionary: Dictionary = {
     description:
       'My core stack covers Java backend development, AI application development, and engineering toolchains. Continuously learning.',
     categories: {
-      backend: 'Backend',
+      backend: 'Full-stack',
       ai: 'AI',
-      tools: 'Tools',
+      tools: 'Engineering & Fundamentals',
     },
   },
   resume: {

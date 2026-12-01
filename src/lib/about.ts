@@ -11,5 +11,6 @@ export async function readAboutDocument() {
 }
 const readCached = unstable_cache(readAboutDocument, ['about-page'], { revalidate: 60, tags: ['about-page'] });
 export async function getAboutDocument() {
-  try { return await readCached(); } catch { return defaultAboutDocument(); }
+  // Re-parse so cache entries written before a schema change still get new defaults.
+  try { return aboutDocumentSchema.parse(await readCached()); } catch { return defaultAboutDocument(); }
 }

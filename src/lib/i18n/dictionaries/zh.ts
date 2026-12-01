@@ -165,9 +165,9 @@ export const zhDictionary: Dictionary = {
     description:
       '我的核心技术栈覆盖 Java 后端开发、AI 应用开发与工程工具链。持续学习中。',
     categories: {
-      backend: '后端',
+      backend: '全栈开发',
       ai: 'AI',
-      tools: '工具',
+      tools: '工程与基础',
     },
   },
   resume: {

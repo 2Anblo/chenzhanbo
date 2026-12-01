@@ -70,6 +70,13 @@ export interface ResumeData {
   education: Education[];
   skills: Skill[];
   projects: Project[];
+  projectExperience?: {
+    name: string;
+    context: string;
+    period: string;
+    tech: string;
+    description: string;
+  }[];
   experience?: {
     company: string;
     role: string;

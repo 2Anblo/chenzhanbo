@@ -13,11 +13,35 @@ import {
   Wrench,
   Send,
   Compass,
+  FolderGit2,
 } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import type { AboutDocument } from '@/lib/about-content';
 
 const categoryOrder = ['ai', 'backend', 'tools'] as const;
+
+/** Renders a description; several lines become a bullet list, with a short "Label：" prefix emphasised. */
+function Description({ text }: { text: string }) {
+  const lines = text.split('\n').map(line => line.trim()).filter(Boolean);
+  if (lines.length < 2) {
+    return <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{text}</p>;
+  }
+  return (
+    <ul className="mt-3 space-y-2">
+      {lines.map((line, index) => {
+        const match = line.match(/^([^：:]{1,24})(：|:\s+)(.+)$/);
+        return (
+          <li key={index} className="flex gap-2.5 text-sm text-muted-foreground leading-relaxed">
+            <span className="mt-[0.6rem] h-1 w-1 flex-shrink-0 rounded-full bg-primary" aria-hidden="true" />
+            <span>
+              {match ? <><span className="font-medium text-foreground">{match[1]}</span>{match[2]}{match[3]}</> : line}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 export default function AboutPage({ content }: { content: AboutDocument }) {
   const { locale } = useTranslation();
   const resume = content[locale];
@@ -143,6 +167,34 @@ export default function AboutPage({ content }: { content: AboutDocument }) {
           </div>
         </section>
 
+        {/* Projects */}
+        {resume.projects.length > 0 && (
+          <section className="mb-16">
+            <h2 className="text-xl font-semibold text-foreground mb-4 flex items-center gap-2">
+              <FolderGit2 size={18} className="text-primary" />
+              {resume.labels.projectsTitle}
+            </h2>
+            <div className="divide-y divide-border border-y border-border">
+              {resume.projects.map((project) => (
+                <article
+                  key={`${project.name}-${project.period}`}
+                  className="grid gap-3 py-5 md:grid-cols-[190px_1fr]"
+                >
+                  <div>
+                    <p className="font-mono text-xs text-muted-foreground">{project.period}</p>
+                    {project.context && <p className="mt-2 text-sm font-medium text-foreground">{project.context}</p>}
+                  </div>
+                  <div className="md:border-l md:border-border md:pl-5">
+                    <h3 className="text-base font-medium text-foreground">{project.name}</h3>
+                    {project.tech && <p className="mt-1 font-mono text-xs text-muted-foreground">{project.tech}</p>}
+                    <Description text={project.description} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Experience */}
         {resume.experience && resume.experience.length > 0 && (
           <section className="mb-16">
@@ -162,9 +214,7 @@ export default function AboutPage({ content }: { content: AboutDocument }) {
                   </div>
                   <div className="md:border-l md:border-border md:pl-5">
                     <h3 className="text-base font-medium text-foreground">{exp.company}</h3>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                      {exp.description}
-                    </p>
+                    <Description text={exp.description} />
                   </div>
                 </div>
               ))}

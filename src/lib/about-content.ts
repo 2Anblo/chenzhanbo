@@ -10,6 +10,7 @@ export const aboutSchema = z.object({
   contact: z.object({ email: z.email(), github: url, linkedin: url }),
   education: z.array(z.object({ school: text, major: text, degree: text, startDate: text, endDate: text, description: text })).max(100),
   experience: z.array(z.object({ company: text, role: text, period: text, description: text })).max(100),
+  projects: z.array(z.object({ name: text, context: text, period: text, tech: text, description: text })).max(100).default([]),
   skills: z.array(z.object({ name: text, description: text, category: z.enum(['ai', 'backend', 'tools']) })).max(200),
   learning: z.array(z.object({ name: text, description: text })).max(200),
   labels: z.object({ backToHome: text, fullBioTitle: text, educationTitle: text, experienceTitle: text, projectsTitle: text, techStackTitle: text, contactTitle: text, viewResume: text, contactCta: text, learningTitle: text, learningDescription: text, learningEmpty: text, github: text, linkedin: text }),
@@ -22,7 +23,7 @@ export function defaultAboutContent(locale: Locale): AboutContent {
   const r = getResumeData(locale), d = getDictionary(locale);
   return {
     name: r.name, title: r.title, summary: r.summary, avatar: '/favicon.png', contact: { ...r.contact },
-    education: r.education.map(e => ({ ...e, description: e.description ?? '' })), experience: r.experience ?? [],
+    education: r.education.map(e => ({ ...e, description: e.description ?? '' })), experience: r.experience ?? [], projects: r.projectExperience ?? [],
     skills: r.skills.map(({ name, description, category }) => ({ name, description, category })), learning: [],
     labels: { fullBioTitle: d.aboutPage.fullBioTitle, educationTitle: d.aboutPage.educationTitle, experienceTitle: d.aboutPage.experienceTitle, projectsTitle: d.aboutPage.projectsTitle, techStackTitle: d.aboutPage.techStackTitle, contactTitle: d.aboutPage.contactTitle, viewResume: d.aboutPage.viewResume, contactCta: d.aboutPage.contactCta, backToHome: d.common.backToHome, github: 'GitHub', linkedin: 'LinkedIn',
       learningTitle: locale === 'zh' ? '学习雷达' : 'Learning Radar',
@@ -32,3 +33,9 @@ export function defaultAboutContent(locale: Locale): AboutContent {
   };
 }
 export function defaultAboutDocument(): AboutDocument { return { zh: defaultAboutContent('zh'), en: defaultAboutContent('en') }; }
+/** Replaces the resume-derived fields with the current resume data, keeping the avatar, page labels and learning radar. */
+export function withResumeContent(document: AboutDocument): AboutDocument {
+  const fresh = defaultAboutDocument();
+  const merge = (current: AboutContent, next: AboutContent): AboutContent => ({ ...next, avatar: current.avatar, labels: current.labels, learning: current.learning });
+  return { zh: merge(document.zh, fresh.zh), en: merge(document.en, fresh.en) };
+}
