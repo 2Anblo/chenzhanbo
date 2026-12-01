@@ -173,8 +173,9 @@ export const zhDictionary: Dictionary = {
   resume: {
     summaryTitle: '个人简介',
     educationTitle: '教育经历',
-    skillsTitle: '技能',
+    skillsTitle: '专业技能',
     projectsTitle: '项目经历',
+    experienceTitle: '实习经历',
     contactTitle: '联系方式',
     rights: '保留所有权利。',
   },

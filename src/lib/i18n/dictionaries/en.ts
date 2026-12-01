@@ -176,6 +176,7 @@ export const enDictionary: Dictionary = {
     educationTitle: 'Education',
     skillsTitle: 'Skills',
     projectsTitle: 'Projects',
+    experienceTitle: 'Internship',
     contactTitle: 'Contact',
     rights: 'All rights reserved.',
   },

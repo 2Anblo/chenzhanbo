@@ -169,6 +169,7 @@ export interface Dictionary {
     educationTitle: string;
     skillsTitle: string;
     projectsTitle: string;
+    experienceTitle: string;
     contactTitle: string;
     rights: string;
   };

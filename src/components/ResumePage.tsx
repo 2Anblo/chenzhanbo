@@ -1,11 +1,10 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, Github, Linkedin, Mail, Download, ExternalLink } from 'lucide-react';
+import { ArrowLeft, Github, Linkedin, Mail, Download } from 'lucide-react';
 import { useTranslation } from '@/hooks/useTranslation';
 import { getResumeData } from '@/lib/i18n/resume-data';
-import type { Project } from '@/types';
-import { localizeProject } from '@/lib/i18n/content';
+import DescriptionList from '@/components/DescriptionList';
 
 const categoryLabels: Record<string, { label: string; color: string }> = {
   backend: { label: '#3B82F6', color: '#3B82F6' },
@@ -13,11 +12,7 @@ const categoryLabels: Record<string, { label: string; color: string }> = {
   tools: { label: '#10B981', color: '#10B981' },
 };
 
-interface ResumePageProps {
-  projects: Project[];
-}
-
-export default function ResumePage({ projects }: ResumePageProps) {
+export default function ResumePage() {
   const { t, locale } = useTranslation();
   const resumeData = getResumeData(locale);
 
@@ -76,7 +71,7 @@ export default function ResumePage({ projects }: ResumePageProps) {
           <h2 className="text-xl font-semibold text-foreground mb-3 font-display">
             {t('resume.summaryTitle')}
           </h2>
-          <p className="text-sm text-muted-foreground leading-[1.8]">{resumeData.summary}</p>
+          <p className="text-sm text-muted-foreground leading-[1.8] whitespace-pre-line">{resumeData.summary}</p>
         </section>
 
         {/* 教育经历 */}
@@ -102,6 +97,54 @@ export default function ResumePage({ projects }: ResumePageProps) {
           ))}
         </section>
 
+        {/* 项目经历 */}
+        {resumeData.projectExperience && resumeData.projectExperience.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-xl font-semibold text-foreground mb-4 font-display">
+              {t('resume.projectsTitle')}
+            </h2>
+            <div className="space-y-6">
+              {resumeData.projectExperience.map((project) => (
+                <div key={`${project.name}-${project.period}`} className="break-inside-avoid-page">
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <div>
+                      <h3 className="text-base font-medium text-foreground">{project.name}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">
+                        {[project.context, project.tech].filter(Boolean).join(' · ')}
+                      </p>
+                    </div>
+                    <span className="flex-shrink-0 text-xs text-muted-foreground">{project.period}</span>
+                  </div>
+                  <DescriptionList text={project.description} className="text-xs" />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 实习经历 */}
+        {resumeData.experience && resumeData.experience.length > 0 && (
+          <section className="mb-10">
+            <h2 className="text-xl font-semibold text-foreground mb-4 font-display">
+              {t('resume.experienceTitle')}
+            </h2>
+            <div className="space-y-6">
+              {resumeData.experience.map((exp) => (
+                <div key={`${exp.company}-${exp.period}`}>
+                  <div className="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <div>
+                      <h3 className="text-base font-medium text-foreground">{exp.company}</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">{exp.role}</p>
+                    </div>
+                    <span className="flex-shrink-0 text-xs text-muted-foreground">{exp.period}</span>
+                  </div>
+                  <DescriptionList text={exp.description} className="text-xs" />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* 技能 */}
         <section className="mb-10">
           <h2 className="text-xl font-semibold text-foreground mb-4 font-display">
@@ -111,10 +154,10 @@ export default function ResumePage({ projects }: ResumePageProps) {
             {resumeData.skills.map((skill) => (
               <div
                 key={skill.name}
-                className="flex items-center gap-3 p-3 rounded-lg bg-card border border-border"
+                className="flex items-start gap-3 p-3 rounded-lg bg-card border border-border"
               >
                 <span
-                  className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                  className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0"
                   style={{ backgroundColor: categoryLabels[skill.category]?.color || '#3B82F6' }}
                 />
                 <div className="flex-1 min-w-0">
@@ -124,63 +167,10 @@ export default function ResumePage({ projects }: ResumePageProps) {
                       <span className="text-xs text-muted-foreground">{skill.proficiency}%</span>
                     )}
                   </div>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 truncate">{skill.description}</p>
+                  <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">{skill.description}</p>
                 </div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* 项目经历 */}
-        <section className="mb-10">
-          <h2 className="text-xl font-semibold text-foreground mb-4 font-display">
-            {t('resume.projectsTitle')}
-          </h2>
-          <div className="space-y-6">
-            {projects.map((item) => {
-              const project = localizeProject(item, locale);
-              return (
-              <div key={project.id} className="p-5 rounded-lg bg-card border border-border">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="text-base font-medium text-foreground">{project.title}</h3>
-                    <p className="text-xs text-muted-foreground mt-0.5">{project.subtitle}</p>
-                  </div>
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    <Github size={12} />
-                    <ExternalLink size={10} />
-                  </a>
-                </div>
-
-                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{project.description}</p>
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.techStack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 text-[10px] text-muted-foreground bg-muted rounded"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <ul className="mt-3 space-y-1">
-                  {project.contributions.slice(0, 3).map((c) => (
-                    <li key={c} className="flex items-start gap-2 text-xs text-muted-foreground">
-                      <span className="w-1 h-1 rounded-full bg-primary mt-1.5 flex-shrink-0" />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              );
-            })}
           </div>
         </section>
 
