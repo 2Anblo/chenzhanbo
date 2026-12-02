@@ -8,7 +8,7 @@ export const enDictionary: Dictionary = {
     readingTime: '{n} min read',
     views: '{views} reads',
     sendEmail: 'Send email',
-    printPdf: 'Download PDF (Chinese)',
+    printPdf: 'Download PDF',
     all: 'All',
     location: 'China',
     toggleMenu: 'Toggle menu',
