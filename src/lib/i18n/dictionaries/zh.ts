@@ -8,7 +8,7 @@ export const zhDictionary: Dictionary = {
     readingTime: '{n} 分钟阅读',
     views: '{views} 次阅读',
     sendEmail: '发送邮件',
-    printPdf: '打印 / PDF',
+    printPdf: '下载 PDF 简历',
     all: '全部',
     location: '中国',
     toggleMenu: '切换菜单',

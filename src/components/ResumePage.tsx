@@ -38,11 +38,8 @@ export default function ResumePage() {
               <p className="mt-1 text-sm text-muted-foreground">{resumeData.title}</p>
             </div>
             <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                window.print();
-              }}
+              href="/resume/zhanbo-chen-resume-zh.pdf"
+              download="陈展博_简历.pdf"
               className="flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground text-xs font-medium rounded hover:bg-primary/90 transition-colors duration-150"
             >
               <Download size={12} />
